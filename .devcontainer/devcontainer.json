@@ -1,0 +1,45 @@
+{
+  "name": "Ingestion Service API Development",
+  "dockerComposeFile": "docker-compose.yaml",
+  "service": "processor",
+  "workspaceFolder": "/workspace",
+  "runArgs": ["--init"],
+  "remoteUser": "vscode",
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "go.toolsManagement.checkForUpdates": "local",
+        "go.useLanguageServer": true,
+        "go.gopath": "/go",
+        "go.goroot": "/usr/local/go",
+        "go.lintTool": "golangci-lint",
+        "go.lintOnSave": "package",
+        "go.formatTool": "goimports",
+        "go.testFlags": ["-v", "-race"],
+        "go.coverOnSave": true,
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.organizeImports": "explicit"
+        }
+      },
+      "extensions": [
+        "golang.go",
+        "ms-vscode.vscode-json",
+        "redhat.vscode-yaml",
+        "ms-vscode.makefile-tools",
+        "GitHub.copilot",
+        "ms-postgresql.pg-adrian",
+        "mtxr.sqltools-driver-pg",
+        "streetsidesoftware.code-spell-checker"
+      ]
+    }
+  },
+  "postCreateCommand": "go mod tidy && go mod download",
+  "forwardPorts": [9091],
+  "portsAttributes": {
+    "9091": {
+      "label": "Prometheus Server",
+      "onAutoForward": "notify"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+global:
+  scrape_interval: 15s   # scrape all targets every 15 seconds
+
+scrape_configs:
+  # Service 1: processor
+  - job_name: 'processor'
+    static_configs:
+      - targets: ['processor:9090']    # hostname:port where /metrics is exposed
+        labels:
+          service: 'processor'         # extra label to identify this service
+
+  # Service 2: worker
+  - job_name: 'ingestion-service'
+    static_configs:
+      - targets: ['app:8000']       # second service, different host/container
+        labels:
+          service: 'ingestion-service'

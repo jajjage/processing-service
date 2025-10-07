@@ -1,0 +1,48 @@
+services:
+  processor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /app
+    # command: ["air", "-c", ".air.toml"]
+    environment:
+      - DB_HOST=ingestion-service_devcontainer-postgres-1 # Exact container name on shared network
+      - DB_PORT=5432 # Internal port of postgres
+      - DB_USER=user
+      - DB_PASSWORD=password
+      - DB_NAME=app_db
+      - DB_SSL_MODE=disable
+      - REDIS_URL=redis://redis:6379 # IP of the Redis container in the shared network
+      - REDIS_STREAM=submission_tasks
+      - CONSUMER_GROUP=processing_workers
+      - PERMANENT_STORAGE_DIR=/app/uploads
+      - WORKERS=10
+      - BATCH_SIZE=10
+      - PROCESSING_TIMEOUT=120s
+      - MAX_MEMORY_PER_WORKER=100485760
+    ports:
+      - "9090:9090" # For metrics endpoint
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    networks:
+      - default
+      - shared-redis-network # Connect to the shared network
+    restart: unless-stopped
+
+  # Prometheus to scrape metrics from the processor
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - processor
+    networks:
+      - shared-redis-network # Connect to the shared network
+    restart: unless-stopped
+
+networks:
+  shared-redis-network:
+    external: true # Use the existing network

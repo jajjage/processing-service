@@ -1,0 +1,12 @@
+.git
+.gitignore
+Dockerfile
+.dockerignore
+.env
+.air.toml
+vendor/
+tmp/
+uploads/
+*.log
+coverage.html
+coverage.out

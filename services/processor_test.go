@@ -105,12 +105,12 @@ func TestProcessor_ProcessTask_Success(t *testing.T) {
 	taskJSON, err := json.Marshal(task)
 	assert.NoError(t, err)
 
-	// Create the processor first, which will trigger group creation
-	processor := services.NewProcessorWithRedis(mockStore, config, redisClient)
-
-	// Mock error response indicating group already exists
+	// Set up Redis mock expectations for consumer group creation
 	redisMock.ExpectXGroupCreateMkStream("submission_tasks", "processing_workers", "$").
-		SetErr(fmt.Errorf("BUSYGROUP Consumer Group name already exists"))
+		SetVal("OK")
+
+	// Create the processor after setting up the expectations
+	processor := services.NewProcessorWithRedis(mockStore, config, redisClient)
 
 	// Mock initial empty reads for both workers
 	for i := 0; i < 10; i++ {

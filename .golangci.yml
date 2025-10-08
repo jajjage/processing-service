@@ -311,12 +311,3 @@ issues:
   
   # Fix issues automatically when possible
   fix: false
-
-
-# Severity configuration
-severity:
-  default: error
-  rules:
-    - linters:
-        - dupl
-      severity: warning

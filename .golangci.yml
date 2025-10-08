@@ -71,7 +71,6 @@ linters:
     - unused
     - wastedassign
     - wrapcheck
-    - wsl_v5
   disable:
     - arangolint
     - asasalint

@@ -21,10 +21,6 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/google/uuid"
-	"github.com/redis/go-redis/v9"
-
-	// Extended image format decoders from golang.org/x/image
 	"processing_service/apputils"
 	"processing_service/infra/logger"
 	redis_client "processing_service/infra/redis"
@@ -33,6 +29,8 @@ import (
 	"processing_service/monitoring"
 	"processing_service/store"
 
+	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
 	_ "golang.org/x/image/bmp"  // Enables decoding BMP images
 	_ "golang.org/x/image/tiff" // Enables decoding TIFF images
 	_ "golang.org/x/image/webp" // Enables decoding WebP images

@@ -1,39 +1,26 @@
-# .golangci.yml - Curated configuration for Gin-based Go projects
-# Defines the configuration version (required for v2)
+# .golangci.yml - Configuration for golangci-lint v2
 version: "2"
 
 # Options for analysis running
 run:
-  # Timeout for analysis
   timeout: 5m
-  
-  # Include test files in analysis
   tests: true
-  
-  # Use go.mod for relative paths
   relative-path-mode: gomod
-  
-  # Go version (adjust based on your project)
   go: '1.24'
-  
-  # Allow concurrent runs
-  allow-parallel-runners: true
-  
-  # Exit code when issues found
   issues-exit-code: 1
+  allow-parallel-runners: true
 
 # Linter configuration
 linters:
-  # Start with standard linters, then customize
+  # Default set - standard linters enabled by default
   default: standard
 
-  # Enable additional useful linters for Gin projects
+  # Enable additional useful linters
   enable:
     - bodyclose
     - containedctx
     - contextcheck
     - copyloopvar
-    - decorder
     - dogsled
     - dupl
     - durationcheck
@@ -71,132 +58,39 @@ linters:
     - unused
     - wastedassign
     - wrapcheck
+
   disable:
-    - arangolint
-    - asasalint
     - depguard
-    - asciicheck
-    - bidichk
-    - canonicalheader
-    - cyclop
-    - dupword
-    - err113
     - exhaustruct
-    - fatcontext
-    - forcetypeassert
-    - funcorder
     - funlen
-    - ginkgolinter
     - gochecknoglobals
-    - gocheckcompilerdirectives
-    - gochecksumtype
     - godot
-    - goheader
-    - gomoddirectives
-    - goprintffuncname
-    - gosmopolitan
-    - grouper
-    - iface
-    - inamedparam
-    - interfacebloat
-    - intrange
-    - ireturn
-    - lll
-    - maintidx
-    - mirror
+    - err113
     - mnd
-    - musttag
-    - nakedret
-    - nestif
-    - nilnil
+    - gomoddirectives
+    - lll
     - nlreturn
-    - noinlineerr
-    - nonamedreturns
-    - nosprintfhostport
     - paralleltest
-    - perfsprint
-    - protogetter
-    - reassign
-    - recvcheck
-    - sloglint
-    - spancheck
-    - tagalign
-    - tagliatelle
-    - testableexamples
-    - testifylint
-    - thelper
-    - tparallel
-    - unparam
-    - usestdlibvars
-    - usetesting
     - varnamelen
-    - whitespace
+    - wsl
     - wsl_v5
-    - zerologlint
 
   # Linter-specific settings
   settings:
-    # Depguard configuration - allow necessary imports
-    depguard:
-      rules:
-        main:
-          files:
-            - $all
-          allow:
-            - $gostd
-            - github.com/sirupsen/logrus
-            - github.com/spf13/viper
-            - gorm.io/gorm
-            - gorm.io/driver/postgres
-            - gorm.io/gorm/logger
-            - github.com/redis/go-redis/v9
-            - github.com/go-redis/redismock/v9
-            - github.com/google/uuid
-            - github.com/prometheus/client_golang/prometheus
-            - github.com/prometheus/client_golang/prometheus/promhttp
-            - github.com/shirou/gopsutil/v3/process
-            - github.com/rwcarlsen/goexif/exif
-            - github.com/cespare/xxhash/v2
-            - github.com/golang-jwt/jwt/v5
-            - github.com/stretchr/testify/assert
-            - github.com/stretchr/testify/mock
-            - processing_service/config
-            - processing_service/infra/database
-            - processing_service/infra/logger
-            - processing_service/infra/redis
-            - processing_service/kafka
-            - processing_service/models
-            - processing_service/services
-            - processing_service/store
-            - processing_service/monitoring
-            - processing_service/utils
-            - processing_service/tests/testutils
-    
-    # Error checking
     errcheck:
       check-type-assertions: true
       check-blank: true
     
-    # Cyclomatic complexity
     gocyclo:
       min-complexity: 15
     
-    # Duplicate code detection
     dupl:
       threshold: 100
     
-    # Security
     gosec:
-      includes:
-        - G401  # Detect the usage of DES, RC4, MD5 or SHA1
-        - G501  # Import blocklist: crypto/md5
-        - G502  # Import blocklist: crypto/des
-        - G503  # Import blocklist: crypto/rc4
-        - G504  # Import blocklist: net/http/cgi
       excludes:
-        - G404  # Use of weak random number generator - often OK for non-crypto use
+        - G404  # Use of weak random number generator
     
-    # Revive configuration
     revive:
       rules:
         - name: exported
@@ -207,27 +101,24 @@ linters:
         - name: context-keys-type
         - name: indent-error-flow
     
-    # Go critic
     gocritic:
       enabled-tags:
         - diagnostic
         - style
         - performance
       disabled-checks:
-        - unnamedResult  # Allow unnamed returns for simple functions
-        - hugeParam      # Sometimes large structs need to be passed by value
-    
-    wsl_v5:
-      allow-first-in-block: true
-      allow-whole-block: false
-      branch-max-lines: 2
+        - unnamedResult
+        - hugeParam
 
-  # Exclusion rules for issues
+  # Exclusion rules for linters
   exclusions:
-    # Use lax mode for generated files
+    # Mode for generated files
     generated: lax
     
-    # Predefined exclusion rules
+    # Warn about unused exclusion rules
+    warn-unused: true
+    
+    # Predefined exclusion presets
     presets:
       - comments
       - std-error-handling
@@ -244,70 +135,50 @@ linters:
           - gosec
           - goconst
       
-      # Exclude some linters from main.go (often has different patterns)
+      # Exclude some linters from main.go
       - path: main\.go
         linters:
           - gochecknoinits
-          - gochecknoglobals
       
-      # Allow dot imports in tests (common with testify)
-      - text: "should not use dot imports"
+      # Allow dot imports in tests
+      - path: _test\.go
         linters:
           - revive
-        path: _test\.go
+        text: "should not use dot imports"
       
-      # Relax export documentation for internal packages
-      - text: "exported: exported .* should have comment"
-        linters:
+      # Relax export documentation
+      - linters:
           - revive
-        path: ./
+        text: "exported: exported .* should have comment"
 
+# Formatters configuration
 formatters:
-  # Enable specific formatter.
-  # Default: [] (uses standard Go formatting)
   enable:
     - gci
     - gofmt
     - gofumpt
     - goimports
     - golines
-    - swaggo
-  # Formatters settings.
-  # settings:
-  #   # See the dedicated "formatters.settings" documentation section.
-  #   # option: value
+
   exclusions:
-    # Log a warning if an exclusion path is unused.
-    # Default: false
     warn-unused: true
-    # Mode of the generated files analysis.
-    #
-    # - `strict`: sources are excluded by strictly following the Go generated file convention.
-    #    Source files that have lines matching only the following regular expression will be excluded: `^// Code generated .* DO NOT EDIT\.$`
-    #    This line must appear before the first non-comment, non-blank text in the file.
-    #    https://go.dev/s/generatedcode
-    # - `lax`: sources are excluded if they contain lines like `autogenerated file`, `code generated`, `do not edit`, etc.
-    # - `disable`: disable the generated files exclusion.
-    #
-    # Default: lax
     generated: strict
-    # Which file paths to exclude.
-    # This option is ignored when using `--stdin` as the path is unknown.
-    # Default: []
-    paths:
-      - ".*\\.my\\.go$"
-      - lib/bad.go
-      
+
 # Issues configuration
 issues:
-  # Maximum issues count per linter (0 = unlimited)
   max-issues-per-linter: 0
-  
-  # Maximum count of same issues (0 = unlimited)
   max-same-issues: 0
-  
-  # Show only new issues (great for existing codebases)
   new: false
-  
-  # Fix issues automatically when possible
   fix: false
+
+# Output configuration
+output:
+  formats:
+    text:
+      print-linter-name: true
+      print-issued-lines: true
+      colors: true
+  sort-order:
+    - linter
+    - file
+  show-stats: true

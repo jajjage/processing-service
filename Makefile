@@ -3,9 +3,17 @@
 DB_URL="postgres://user:password@postgres:5432/app_db?sslmode=disable"
 MIGRATIONS_DIR="file://migrations"
 
-## test: run all tests
+## test: run all tests including integration tests (requires DB connection)
 test:
 	go test -v ./...
+
+## test-short: run only unit tests (excluding integration tests that need DB)
+test-short:
+	go test -v -short ./...
+
+## test-race: run tests with race detection
+test-race:
+	go test -v -race ./...
 
 ## test-cover: run all tests with coverage
 test-cover:

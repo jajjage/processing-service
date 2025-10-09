@@ -5,11 +5,11 @@ MIGRATIONS_DIR="file://migrations"
 
 ## test: run all tests
 test:
-	go test -v ./tests/...
+	go test -v ./...
 
 ## test-cover: run all tests with coverage
 test-cover:
-	go test -v -coverprofile=coverage.out ./tests/...
+	go test -v -coverprofile=coverage.out ./...
 	go tool cover -html=coverage.out -o coverage.html
 	@echo "Coverage report generated: coverage.html"
 

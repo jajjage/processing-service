@@ -10,12 +10,13 @@ import (
 	"strings"
 	"time"
 
+	"processing_service/infra/logger"
+	redis_client "processing_service/infra/redis"
+
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 	"github.com/shirou/gopsutil/v3/process"
-	"processing_service/infra/logger"
-	redis_client "processing_service/infra/redis"
 )
 
 var (
@@ -165,6 +166,10 @@ func updateProcessMetrics(pid int) {
 		return
 	}
 
+	// Check if pid fits in int32 range before conversion
+	if pid > 2147483647 || pid < -2147483648 {
+		return // PID is outside int32 range
+	}
 	proc, err := process.NewProcess(int32(pid))
 	if err == nil {
 		if p, err := proc.Percent(0); err == nil {
@@ -252,10 +257,15 @@ func getDBMetrics(cfg MonitorConfig, out map[string]interface{}) {
 	}
 }
 
-// Helper function to get processor metrics
+	// Helper function to get processor metrics
 func getProcessorMetrics(cfg MonitorConfig, out map[string]interface{}) {
 	if cfg.MonitorProcessID == 0 {
 		cfg.MonitorProcessID = os.Getpid()
+	}
+
+	// Check if pid fits in int32 range before conversion
+	if cfg.MonitorProcessID > 2147483647 || cfg.MonitorProcessID < -2147483648 {
+		return // PID is outside int32 range
 	}
 
 	if proc, err := process.NewProcess(int32(cfg.MonitorProcessID)); err == nil {

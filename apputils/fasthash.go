@@ -17,10 +17,10 @@ func FastHashBytes(data []byte) uint64 {
 	return xxhash.Sum64(data)
 }
 
-// Optional: FNV fallback if you don’t want external deps
+// Optional: FNV fallback if you don't want external deps
 func FNVHashBytes(data []byte) uint64 {
 	h := fnv.New64a()
-	h.Write(data)
+	_, _ = h.Write(data) // Error is ignored as Write on hash never returns an error
 
 	return h.Sum64()
 }

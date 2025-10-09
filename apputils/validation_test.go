@@ -3,9 +3,10 @@ package apputils_test
 import (
 	"testing"
 
+	"processing_service/apputils"
+
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
-	"processing_service/apputils"
 )
 
 func TestValidateUUID_Valid(t *testing.T) {

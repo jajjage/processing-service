@@ -4,9 +4,10 @@ import (
 	"testing"
 	"time"
 
+	"processing_service/kafka"
+
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/assert"
-	"processing_service/kafka"
 )
 
 func TestProduceSubmissionEvent(t *testing.T) {

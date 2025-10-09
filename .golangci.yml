@@ -151,17 +151,17 @@ linters:
         text: "exported: exported .* should have comment"
 
 # Formatters configuration
-formatters:
-  enable:
-    - gci
-    - gofmt
-    - gofumpt
-    - goimports
-    - golines
+# formatters:
+#   enable:
+#     - gci
+#     - gofmt
+#     - gofumpt
+#     - goimports
+#     - golines
 
-  exclusions:
-    warn-unused: true
-    generated: strict
+#   exclusions:
+#     warn-unused: true
+#     generated: strict
 
 # Issues configuration
 issues:

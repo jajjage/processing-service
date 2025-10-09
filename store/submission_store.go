@@ -6,11 +6,12 @@ import (
 	"strings"
 	"time"
 
-	"github.com/google/uuid"
-	"gorm.io/gorm"
 	"processing_service/infra/database"
 	"processing_service/infra/logger"
 	"processing_service/models"
+
+	"github.com/google/uuid"
+	"gorm.io/gorm"
 )
 
 // Errors

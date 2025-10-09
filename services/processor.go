@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"image"
+
 	// Standard image format decoders
 	_ "image/gif"  // Enables decoding GIF images
 	_ "image/jpeg" // Enables decoding JPEG images
@@ -20,11 +21,6 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/google/uuid"
-	"github.com/redis/go-redis/v9"
-	_ "golang.org/x/image/bmp"  // Enables decoding BMP images
-	_ "golang.org/x/image/tiff" // Enables decoding TIFF images
-	_ "golang.org/x/image/webp" // Enables decoding WebP images
 	"processing_service/apputils"
 	"processing_service/infra/logger"
 	redis_client "processing_service/infra/redis"
@@ -32,6 +28,12 @@ import (
 	"processing_service/models"
 	"processing_service/monitoring"
 	"processing_service/store"
+
+	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
+	_ "golang.org/x/image/bmp"  // Enables decoding BMP images
+	_ "golang.org/x/image/tiff" // Enables decoding TIFF images
+	_ "golang.org/x/image/webp" // Enables decoding WebP images
 )
 
 // Processor handles the background processing of submissions from Redis
@@ -106,7 +108,7 @@ func NewProcessor(
 	}
 
 	// Ensure storage directory exists
-	if err := os.MkdirAll(config.PermanentStorageDir, os.ModePerm); err != nil {
+	if err := os.MkdirAll(config.PermanentStorageDir, 0o750); err != nil {
 		logger.Fatalf("Failed to create permanent storage directory: %v", err)
 	}
 
@@ -142,7 +144,7 @@ func NewProcessorWithRedis(
 	redisClient *redis.Client,
 ) *Processor {
 	// Ensure storage directory exists
-	if err := os.MkdirAll(config.PermanentStorageDir, os.ModePerm); err != nil {
+	if err := os.MkdirAll(config.PermanentStorageDir, 0o750); err != nil {
 		logger.Fatalf("Failed to create permanent storage directory: %v", err)
 	}
 
@@ -648,11 +650,11 @@ func (p *Processor) validateAndFinalize(
 // saveFilePermanently saves file to permanent storage
 func (p *Processor) saveFilePermanently(fileData []byte, path string) error {
 	dir := filepath.Dir(path)
-	if err := os.MkdirAll(dir, os.ModePerm); err != nil {
+	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return fmt.Errorf("failed to create permanent storage directory: %w", err)
 	}
 
-	if err := os.WriteFile(path, fileData, 0o644); err != nil {
+	if err := os.WriteFile(path, fileData, 0o600); err != nil {
 		return fmt.Errorf("failed to write file to permanent storage: %w", err)
 	}
 

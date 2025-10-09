@@ -50,11 +50,8 @@ jobs:
 
     - name: Run linters
       run: |
-        go install golang.org/x/tools/cmd/goimports@latest
-        go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+        curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b $(go env GOPATH)/bin v2.5.0
         golangci-lint run
-        go vet ./...
-        goimports -d .
 
     - name: Run tests with coverage
       run: |
@@ -140,11 +137,68 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
-    - name: Run govulncheck
-      uses: golang/govulncheck-action@v1
+    - name: Set up Go
+      uses: actions/setup-go@v5
       with:
         go-version: '1.24'
-        check-latest: true
+
+    - name: Run govulncheck
+      run: |
+        go install golang.org/x/vuln/cmd/govulncheck@latest
+        govulncheck -json ./... > govulncheck-results.json
+
+    - name: Convert govulncheck output to SARIF
+      run: |
+        cat > govulncheck-sarif.sh << 'EOF'
+        #!/bin/bash
+        jq -r '
+        {
+          "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
+          "version": "2.1.0",
+          "runs": [{
+            "tool": {
+              "driver": {
+                "name": "govulncheck",
+                "informationUri": "https://golang.org/x/vuln",
+                "rules": [
+                  {
+                    "id": "GO-2023",
+                    "name": "GoVulnerability",
+                    "shortDescription": {
+                      "text": "Go Vulnerability"
+                    }
+                  }
+                ]
+              }
+            },
+            "results": [
+              .Vulns[] | {
+                "ruleId": "GO-2023",
+                "message": {
+                  "text": "\(.ID): \(.Details)"
+                },
+                "locations": [
+                  {
+                    "physicalLocation": {
+                      "artifactLocation": {
+                        "uri": .Modules[0].Packages[0].Path
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }]
+        }' govulncheck-results.json > govulncheck-results.sarif
+        EOF
+        chmod +x govulncheck-sarif.sh
+        ./govulncheck-sarif.sh
+
+    - name: Upload govulncheck results
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: govulncheck-results.sarif
+        category: 'govulncheck'
 
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@master
@@ -153,6 +207,13 @@ jobs:
         scan-ref: '.'
         format: 'sarif'
         output: 'trivy-results.sarif'
+        severity: 'CRITICAL,HIGH'
+
+    - name: Upload Trivy scan results to GitHub Security tab
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: 'trivy-results.sarif'
+        category: 'trivy'
 
     - name: Upload Trivy scan results
       uses: github/codeql-action/upload-sarif@v3

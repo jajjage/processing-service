@@ -134,6 +134,7 @@
         "usetesting",
         "varnamelen",
         "vektra",
+        "Vulns",
         "Warnf",
         "wastedassign",
         "wrapcheck",

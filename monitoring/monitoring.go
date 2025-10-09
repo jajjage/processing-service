@@ -10,13 +10,12 @@ import (
 	"strings"
 	"time"
 
-	"processing_service/infra/logger"
-	redis_client "processing_service/infra/redis"
-
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/redis/go-redis/v9"
 	"github.com/shirou/gopsutil/v3/process"
+	"processing_service/infra/logger"
+	redis_client "processing_service/infra/redis"
 )
 
 var (

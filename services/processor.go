@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"image"
-
 	// Standard image format decoders
 	_ "image/gif"  // Enables decoding GIF images
 	_ "image/jpeg" // Enables decoding JPEG images
@@ -21,6 +20,11 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/google/uuid"
+	"github.com/redis/go-redis/v9"
+	_ "golang.org/x/image/bmp"  // Enables decoding BMP images
+	_ "golang.org/x/image/tiff" // Enables decoding TIFF images
+	_ "golang.org/x/image/webp" // Enables decoding WebP images
 	"processing_service/apputils"
 	"processing_service/infra/logger"
 	redis_client "processing_service/infra/redis"
@@ -28,12 +32,6 @@ import (
 	"processing_service/models"
 	"processing_service/monitoring"
 	"processing_service/store"
-
-	"github.com/google/uuid"
-	"github.com/redis/go-redis/v9"
-	_ "golang.org/x/image/bmp"  // Enables decoding BMP images
-	_ "golang.org/x/image/tiff" // Enables decoding TIFF images
-	_ "golang.org/x/image/webp" // Enables decoding WebP images
 )
 
 // Processor handles the background processing of submissions from Redis

@@ -3,9 +3,8 @@ package apputils_test
 import (
 	"testing"
 
-	"processing_service/apputils"
-
 	"github.com/stretchr/testify/assert"
+	"processing_service/apputils"
 )
 
 func TestValidateGpsConsistency_SameLocation(t *testing.T) {

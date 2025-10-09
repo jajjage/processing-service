@@ -11,14 +11,13 @@ import (
 	"testing"
 	"time"
 
-	"processing_service/services"
-	"processing_service/tests/testutils"
-
 	"github.com/go-redis/redismock/v9"
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 	"github.com/stretchr/testify/mock"
 	"github.com/stretchr/testify/require"
+	"processing_service/services"
+	"processing_service/tests/testutils"
 )
 
 const (

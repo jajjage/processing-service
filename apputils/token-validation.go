@@ -3,10 +3,9 @@ package apputils
 import (
 	"fmt"
 
-	"processing_service/config"
-
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
+	"processing_service/config"
 )
 
 // Claims represents the JWT claims

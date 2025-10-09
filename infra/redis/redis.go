@@ -5,10 +5,9 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/redis/go-redis/v9"
 	"processing_service/config"
 	"processing_service/infra/logger"
-
-	"github.com/redis/go-redis/v9"
 )
 
 var _redisClient *redis.Client

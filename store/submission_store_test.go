@@ -7,17 +7,16 @@ import (
 	"testing"
 	"time"
 
-	"processing_service/infra/logger"
-	"processing_service/models"
-	"processing_service/store"
-	"processing_service/tests/testutils"
-
 	"github.com/google/uuid"
 	"github.com/joho/godotenv"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
+	"processing_service/infra/logger"
+	"processing_service/models"
+	"processing_service/store"
+	"processing_service/tests/testutils"
 )
 
 func TestMain(m *testing.M) {

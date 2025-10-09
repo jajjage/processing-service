@@ -5,10 +5,9 @@ import (
 	"fmt"
 	"mime/multipart"
 
-	"processing_service/models"
-
 	"github.com/google/uuid"
 	"github.com/stretchr/testify/mock"
+	"processing_service/models"
 )
 
 // MockSubmissionStore is a mock implementation of SubmissionStoreInterface

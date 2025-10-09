@@ -5,9 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"processing_service/infra/logger"
-
 	"github.com/google/uuid"
+	"processing_service/infra/logger"
 )
 
 // SubmissionEvent represents the event structure for a submission

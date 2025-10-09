@@ -4,12 +4,11 @@ import (
 	"fmt"
 	"log"
 
-	custom_logger "processing_service/infra/logger"
-
 	"github.com/spf13/viper"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	gorm_logger "gorm.io/gorm/logger"
+	custom_logger "processing_service/infra/logger"
 )
 
 var (

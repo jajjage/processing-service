@@ -3,9 +3,8 @@ package apputils
 import (
 	"time"
 
-	"processing_service/infra/logger"
-
 	"github.com/google/uuid"
+	"processing_service/infra/logger"
 )
 
 // ProcessingMetrics tracks metrics for submission processing

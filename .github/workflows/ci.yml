@@ -89,7 +89,8 @@ jobs:
       run: |
         cat > govulncheck-sarif.sh << 'EOF'
         #!/bin/bash
-        jq -r '{
+        jq -r '
+        {
           "$schema": "https://raw.githubusercontent.com/oasis-tcs/sarif-spec/master/Schemata/sarif-schema-2.1.0.json",
           "version": "2.1.0",
           "runs": [{
@@ -112,7 +113,7 @@ jobs:
               .Vulns[] | {
                 "ruleId": "GO-2023",
                 "message": {
-                  "text": .ID + ": " + .Details
+                  "text": "\(.ID): \(.Details)"
                 },
                 "locations": [
                   {
